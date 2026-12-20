@@ -1,39 +1,19 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>لوحة الإدارة</title>
-    <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; background: #f1f5f9; color: #0f172a; font-family: system-ui, sans-serif; }
-        header { background: white; box-shadow: 0 1px 3px #0f172a12; }
-        .bar, main { width: 100%; max-width: 1152px; margin: 0 auto; padding: 16px; }
-        .bar { display: flex; align-items: center; justify-content: space-between; }
-        h1 { margin: 0; font-size: 20px; }
-        .card { margin-top: 24px; padding: 32px; border-radius: 16px; background: white; box-shadow: 0 1px 3px #0f172a12; }
-        h2 { margin: 0; font-size: 18px; }
-        p { color: #475569; }
-        button { padding: 9px 16px; border: 1px solid #cbd5e1; border-radius: 8px; background: white; color: #0f172a; font: inherit; cursor: pointer; }
-        button:hover { background: #f8fafc; }
-    </style>
-</head>
-<body>
-    <header>
-        <div class="bar">
-            <h1>لوحة الإدارة</h1>
-            <form method="POST" action="{{ route('admin.logout') }}">
-                @csrf
-                <button type="submit">تسجيل الخروج</button>
-            </form>
-        </div>
-    </header>
+@extends('layouts.admin')
 
-    <main>
-        <section class="card">
-            <h2>مرحبًا، {{ auth()->user()->name }}</h2>
-            <p>تم تسجيل الدخول بنجاح.</p>
-        </section>
-    </main>
-</body>
-</html>
+@section('title', 'لوحة الإدارة')
+
+@section('content')
+    <section class="dashboard-hero">
+        <div class="dashboard-hero-content">
+            <span class="eyebrow">مساحة الإدارة</span>
+            <h1>مرحبًا، {{ auth()->user()->name }}</h1>
+            <p class="muted">أدر بيانات المتجر بسهولة من مكان واحد.</p>
+            <a class="button button-primary" href="{{ route('admin.categories.index') }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v6H4zM14 4h4.5A1.5 1.5 0 0 1 20 5.5V10h-6zM4 14h6v6H5.5A1.5 1.5 0 0 1 4 18.5zM14 14h6v4.5a1.5 1.5 0 0 1-1.5 1.5H14z"/>
+                </svg>
+                إدارة الفئات
+            </a>
+        </div>
+    </section>
+@endsection

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\AdminAuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,3 +19,11 @@ Route::post('/admin/logout', [AdminAuthController::class, 'destroy'])
 Route::view('/admin/dashboard', 'admin.dashboard')
     ->middleware('auth')
     ->name('admin.dashboard');
+
+Route::middleware('auth')
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::resource('categories', CategoryController::class)
+            ->only(['index', 'create', 'store', 'edit', 'update']);
+    });
