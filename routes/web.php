@@ -4,8 +4,8 @@ use App\Http\Controllers\AdminAuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return redirect()->route(auth()->check() ? 'admin.dashboard' : 'admin.login');
+})->name('home');
 
 Route::get('/admin/auth', [AdminAuthController::class, 'create'])->name('admin.login');
 Route::post('/admin/auth', [AdminAuthController::class, 'store'])

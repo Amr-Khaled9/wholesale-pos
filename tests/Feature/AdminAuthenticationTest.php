@@ -15,6 +15,20 @@ class AdminAuthenticationTest extends TestCase
         $this->get('/admin/auth')->assertOk();
     }
 
+    public function test_guest_visiting_home_is_redirected_to_admin_login(): void
+    {
+        $this->get('/')->assertRedirect('/admin/auth');
+    }
+
+    public function test_authenticated_user_visiting_home_is_redirected_to_dashboard(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/')
+            ->assertRedirect('/admin/dashboard');
+    }
+
     public function test_dashboard_redirects_guests_to_admin_login(): void
     {
         $this->get('/admin/dashboard')
