@@ -24,15 +24,14 @@ class MariaDbCategoryCollationTest extends TestCase
         }
     }
 
-    public function test_case_and_accent_variants_are_rejected_by_validation(): void
+    public function test_case_variants_are_rejected_by_validation(): void
     {
-        Category::create(['name' => 'Café']);
+        $this->assertDuplicateNameRejected('Coffee', 'coffee');
+    }
 
-        $this->actingAs(User::factory()->create())
-            ->from(route('admin.categories.create'))
-            ->post(route('admin.categories.store'), ['name' => 'CAFE'])
-            ->assertRedirect(route('admin.categories.create'))
-            ->assertSessionHasErrors('name');
+    public function test_accent_variants_are_rejected_by_validation(): void
+    {
+        $this->assertDuplicateNameRejected('cafe', 'café');
     }
 
     public function test_database_unique_index_rejects_case_and_accent_variants(): void
@@ -51,5 +50,16 @@ class MariaDbCategoryCollationTest extends TestCase
             $this->assertSame('23000', $exception->errorInfo[0] ?? null);
             $this->assertSame(1062, (int) ($exception->errorInfo[1] ?? 0));
         }
+    }
+
+    private function assertDuplicateNameRejected(string $existingName, string $submittedName): void
+    {
+        Category::create(['name' => $existingName]);
+
+        $this->actingAs(User::factory()->create())
+            ->from(route('admin.categories.create'))
+            ->post(route('admin.categories.store'), ['name' => $submittedName])
+            ->assertRedirect(route('admin.categories.create'))
+            ->assertSessionHasErrors('name');
     }
 }
